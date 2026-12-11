@@ -1,1 +1,62 @@
-// Empty for now. Write the specs first.
+function createClinic(options) {
+  const settings = options || {};
+  const limit = typeof settings.limit === "number" ? settings.limit : 20;
+  const tokens = Array.isArray(settings.tokens)
+    ? settings.tokens.map(function (item) {
+        return {
+          token: item.token,
+          name: item.name,
+          phone: item.phone,
+          status: item.status
+        };
+      })
+    : [];
+
+  function nextTokenNumber() {
+    let highest = 0;
+    for (let i = 0; i < tokens.length; i++) {
+      if (typeof tokens[i].token === "number" && tokens[i].token > highest) {
+        highest = tokens[i].token;
+      }
+    }
+    return highest + 1;
+  }
+
+  function getTokens() {
+    return tokens.map(function (item) {
+      return {
+        token: item.token,
+        name: item.name,
+        phone: item.phone,
+        status: item.status
+      };
+    });
+  }
+
+  function book(input) {
+    const booking = input || {};
+    const name = typeof booking.name === "string" ? booking.name.trim() : "";
+    const phone = typeof booking.phone === "string" ? booking.phone.trim() : "";
+
+    if (!name) {
+      return { ok: false, error: "Name is required." };
+    }
+    if (!phone) {
+      return { ok: false, error: "Phone number is required." };
+    }
+
+    const token = nextTokenNumber();
+    tokens.push({
+      token: token,
+      name: name,
+      phone: phone,
+      status: "waiting"
+    });
+    return { ok: true, token: token };
+  }
+
+  return {
+    book: book,
+    getTokens: getTokens
+  };
+}
