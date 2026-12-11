@@ -71,8 +71,22 @@ function createClinic(options) {
     return { ok: true, token: token };
   }
 
+  function cancel(token) {
+    for (let i = 0; i < tokens.length; i++) {
+      if (tokens[i].token === token) {
+        if (tokens[i].status !== "waiting") {
+          return { ok: false, error: "Only a waiting token can be cancelled." };
+        }
+        tokens[i].status = "cancelled";
+        return { ok: true };
+      }
+    }
+    return { ok: false, error: "Token not found." };
+  }
+
   return {
     book: book,
+    cancel: cancel,
     getTokens: getTokens
   };
 }
