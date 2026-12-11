@@ -51,6 +51,16 @@ function createClinic(options) {
       }
     }
 
+    let activeCount = 0;
+    for (let i = 0; i < tokens.length; i++) {
+      if (tokens[i].status === "waiting" || tokens[i].status === "called") {
+        activeCount++;
+      }
+    }
+    if (activeCount >= limit) {
+      return { ok: false, error: "The daily patient limit has been reached." };
+    }
+
     const token = nextTokenNumber();
     tokens.push({
       token: token,
