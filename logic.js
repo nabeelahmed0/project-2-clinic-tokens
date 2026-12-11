@@ -45,6 +45,12 @@ function createClinic(options) {
       return { ok: false, error: "Phone number is required." };
     }
 
+    for (let i = 0; i < tokens.length; i++) {
+      if (tokens[i].status === "waiting" && tokens[i].phone === phone) {
+        return { ok: false, error: "This phone number already has a waiting token." };
+      }
+    }
+
     const token = nextTokenNumber();
     tokens.push({
       token: token,
