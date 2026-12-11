@@ -3,6 +3,30 @@
 <head><meta charset="utf-8"><title>Clinic Tokens</title></head>
 <body>
   <h1>Clinic Tokens</h1>
-  <p>Not built yet. Write the specs first.</p>
+
+  <form id="booking-form">
+    <label>Name <input id="name" type="text"></label>
+    <label>Phone <input id="phone" type="text"></label>
+    <button type="submit">Book token</button>
+  </form>
+
+  <div>
+    <label>Token <input id="cancel-token" type="number" min="1"></label>
+    <button id="cancel-button" type="button">Cancel token</button>
+  </div>
+
+  <button id="call-next" type="button">Call next</button>
+  <p id="message" role="status"></p>
+
+  <h2>Tokens</h2>
+  <table>
+    <thead>
+      <tr><th>Token</th><th>Name</th><th>Phone</th><th>Status</th></tr>
+    </thead>
+    <tbody id="token-list"></tbody>
+  </table>
+
+  <script src="logic.js"></script>
+  <script src="ui.js"></script>
 </body>
 </html>
