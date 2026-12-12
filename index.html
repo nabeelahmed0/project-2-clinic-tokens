@@ -1,30 +1,60 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><title>Clinic Tokens</title></head>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clinic Tokens</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
 <body>
-  <h1>Clinic Tokens</h1>
+  <main class="app-shell">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Patient queue</p>
+        <h1>Clinic Tokens</h1>
+      </div>
+    </header>
 
-  <form id="booking-form">
-    <label>Name <input id="name" type="text"></label>
-    <label>Phone <input id="phone" type="text"></label>
-    <button type="submit">Book token</button>
-  </form>
+    <section class="controls" aria-label="Clinic actions">
+      <form id="booking-form" class="card booking-card">
+        <h2>Book a token</h2>
+        <div class="form-grid">
+          <label>Name
+            <input id="name" type="text" placeholder="Patient name">
+          </label>
+          <label>Phone
+            <input id="phone" type="text" placeholder="Phone number">
+          </label>
+          <button class="button primary" type="submit">Book token</button>
+        </div>
+      </form>
 
-  <div>
-    <label>Token <input id="cancel-token" type="number" min="1"></label>
-    <button id="cancel-button" type="button">Cancel token</button>
-  </div>
+      <div class="card queue-card">
+        <h2>Queue actions</h2>
+        <div class="queue-actions">
+          <label>Token number
+            <input id="cancel-token" type="number" min="1" placeholder="e.g. 1">
+          </label>
+          <button id="cancel-button" class="button secondary" type="button">Cancel token</button>
+          <button id="call-next" class="button call" type="button">Call next</button>
+        </div>
+      </div>
+    </section>
 
-  <button id="call-next" type="button">Call next</button>
-  <p id="message" role="status"></p>
+    <p id="message" class="message" role="status"></p>
 
-  <h2>Tokens</h2>
-  <table>
-    <thead>
-      <tr><th>Token</th><th>Name</th><th>Phone</th><th>Status</th></tr>
-    </thead>
-    <tbody id="token-list"></tbody>
-  </table>
+    <section class="card token-card">
+      <h2>Patient tokens</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Token</th><th>Name</th><th>Phone</th><th>Status</th></tr>
+          </thead>
+          <tbody id="token-list"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
 
   <script src="logic.js"></script>
   <script src="ui.js"></script>

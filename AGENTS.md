@@ -25,6 +25,6 @@
 
 ## My rules (add 3 to 5 of your own)
 Write rules about HOW AI should work, not new features.
--
--
--
+- Use only Given Techstack do not add anything.
+- after the implementation is done first test then go on deployment
+- If any changes is update first read spec.md then check it and do not write code first

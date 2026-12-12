@@ -44,7 +44,7 @@ function renderTokens() {
       "<td>" + tokens[i].token + "</td>" +
       "<td>" + esc(tokens[i].name) + "</td>" +
       "<td>" + esc(tokens[i].phone) + "</td>" +
-      "<td>" + esc(tokens[i].status) + "</td>";
+      '<td><span class="status ' + esc(tokens[i].status) + '">' + esc(tokens[i].status) + "</span></td>";
     list.appendChild(row);
   }
 }
